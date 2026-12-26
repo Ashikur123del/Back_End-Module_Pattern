@@ -4,7 +4,6 @@ import * as userService from "./service"
 
 export const getAllUsers = async (req: Request, res: Response) => {
     const result = await userService.getAllUsers()
-
     res.status(200).json({
         success: true,
         message: "Users retrieved successfully!",
@@ -15,7 +14,6 @@ export const getAllUsers = async (req: Request, res: Response) => {
 
 export const createUsers = async (req: Request, res: Response) => {
     const users = await userService.createUsers(req.body)
-
     res.status(201).json({
         success: true,
         message: "User created successfully!",
@@ -36,7 +34,6 @@ export const getSingleUsers = async (req: Request, res: Response) => {
         res.status(404).json({ success: false, message: "User not found" })
         return
     }
-
     res.status(200).json({
         success: true,
         message: "User retrieved successfully!",

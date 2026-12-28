@@ -1,6 +1,8 @@
 import { app } from "./app";
 import { env } from "./config/env";
 
+
+
 const bootstrap = async () => {
 	app.listen(env.PORT, (err) => {
 		if (err) {

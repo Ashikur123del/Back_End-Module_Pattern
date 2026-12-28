@@ -1,5 +1,6 @@
 import { Request, Response } from "express"
-import * as userService from "./service"
+import * as userService from "./user.service"
+
 
 
 export const getAllUsers = async (req: Request, res: Response) => {
@@ -11,13 +12,22 @@ export const getAllUsers = async (req: Request, res: Response) => {
     })
 }
 
+// new user create
 
 export const createUsers = async (req: Request, res: Response) => {
-    const users = await userService.createUsers(req.body)
+    const result = await userService.createUsers(req.body)
+    if (!result) {
+        res.status(404).json({
+            success: false,
+            message: "User created Field!",
+        })
+        return
+    }
+
     res.status(201).json({
         success: true,
         message: "User created successfully!",
-        data: users
+        data: result
     })
 }
 
@@ -43,25 +53,21 @@ export const getSingleUsers = async (req: Request, res: Response) => {
 
 export const updateUser = async (req: Request, res: Response) => {
     const id = Number(req.params.id)
-    if (isNaN(id)) {
-        res.status(400).json({ success: false, message: "Invalid user id" })
-        return
-    }
+    const result = await userService.updateUser(id, req.body)
 
-    const user = await userService.updateUser(id, req.body)
-
-    if (!user) {
-        res.status(404).json({
-            success: false,
-            message: "User update failed!"
+    if (!result.ok) {
+        const statusCode = result.reason === "NOT_FOUND" ? 404 : 409
+        res.status(statusCode).json({
+            success: true,
+            message: result.error,
         })
-        return
+        result
     }
 
     res.status(200).json({
         success: true,
         message: "User updated successfully!",
-        data: user
+        data: result
     })
 }
 

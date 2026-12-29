@@ -6,6 +6,7 @@ import userRouter from "./module/users/user.route"
 
 
 
+
 export const app = express()
 
 const corsOption = {
@@ -26,28 +27,10 @@ app.get("/", (_req: Request, res: Response) => {
 
 app.use("/api/users", userRouter)
 
-
-// import express, { Request, Response } from "express"
-// import cors from "cors"
-// import cookieParser from "cookie-parser"
-
-
-// const app = express()
-
-// app.use(cors({
-// 	origin: "http://localhost:3000",
-// 	credentials: true
-// }))
-
-// app.use(express.json())
-// app.use(cookieParser())
-// app.use(express.urlencoded({ extended: true }))
-
-
-// app.get("/", (req: Request, res: Response) => {
-// 	res.status(200).json({
-// 		success: true,
-// 		message: "This is root route",
-// 		author: "PH"
-// 	})
-// })
+// not found middlewares 
+app.use((_req: Request, res: Response) => {
+    res.status(400).json({
+		success: false,
+		message: "Not Found"
+	})
+})

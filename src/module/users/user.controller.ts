@@ -1,5 +1,6 @@
 import { Request, Response } from "express"
 import * as userService from "./user.service"
+import { sendResponse } from "../../utils/sendResponse";
 
 
 
@@ -17,14 +18,15 @@ export const getAllUsers = async (req: Request, res: Response) => {
 export const createUsers = async (req: Request, res: Response) => {
     const result = await userService.createUsers(req.body)
     if (!result) {
-        res.status(404).json({
+        sendResponse(res, {
+            statusCode: 404,
             success: false,
-            message: "User created Field!",
+            message: "User created Field!"
         })
         return
     }
-
-    res.status(201).json({
+    sendResponse(res, {
+        statusCode: 200,
         success: true,
         message: "User created successfully!",
         data: result

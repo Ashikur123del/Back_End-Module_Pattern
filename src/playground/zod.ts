@@ -3,7 +3,6 @@ import { z } from "zod"
 import { createUserSchema } from "../module/users/user.validation";
 
 
-
 const result = createUserSchema.safeParse({
     name: "    ",
     age: -5,

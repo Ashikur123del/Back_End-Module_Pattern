@@ -8,4 +8,10 @@ export const usersTable = pgTable("users", {
     phone: varchar({ length: 20 }).unique()
 });
 
+
+
+
+
+// tyoe infer 
+export type User = typeof usersTable.$inferInsert
 export type NewUser = typeof usersTable.$inferInsert

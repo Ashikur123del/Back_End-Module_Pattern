@@ -3,6 +3,7 @@ import cookieParser from "cookie-parser"
 import cors from "cors"
 import express, { type Request, type Response } from "express"
 import userRouter from "./module/users/user.route"
+import { globalErrorHandler } from "./error/globalErrorHandler"
 
 
 
@@ -13,7 +14,6 @@ const corsOption = {
 	origin: ["http://localhost:3000"],
 	optionsSuccessStatus: 200
 }
-
 
 
 app.use(cors(corsOption))
@@ -29,8 +29,13 @@ app.use("/api/users", userRouter)
 
 // not found middlewares 
 app.use((_req: Request, res: Response) => {
-    res.status(400).json({
+	res.status(404).json({
 		success: false,
-		message: "Not Found"
+		message: "Route Not Found"
 	})
 })
+
+
+
+// Global Error Handler 
+app.use(globalErrorHandler)

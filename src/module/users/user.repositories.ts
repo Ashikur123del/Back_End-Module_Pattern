@@ -1,6 +1,7 @@
+
+import { db } from "@/db"
+import { usersTable } from "@/db/schema/users"
 import { eq } from "drizzle-orm"
-import { db } from "../../db"
-import { usersTable } from "../../db/schema/users"
 
 export type NewUser = typeof usersTable.$inferInsert
 

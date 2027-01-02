@@ -1,9 +1,9 @@
 
 import { db } from "@/db"
-import { usersTable } from "@/db/schema/users"
+import { NewUser, User, usersTable } from "@/db/schema/users"
 import { eq } from "drizzle-orm"
 
-export type NewUser = typeof usersTable.$inferInsert
+
 
 export const findAll = () => db.select().from(usersTable)
 
@@ -17,7 +17,7 @@ export const findByEmail = async (email: string) => {
     return user
 }
 
-export const createUser = async (data: NewUser) => {
+export const createUser = async (data: User) => {
     const [user] = await db.insert(usersTable).values(data).returning()
     return user
 }
@@ -31,3 +31,4 @@ export const remove = async (id: number) => {
     const [user] = await db.delete(usersTable).where(eq(usersTable.id, id)).returning()
     return user
 }
+

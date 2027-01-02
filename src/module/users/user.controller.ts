@@ -2,9 +2,6 @@ import { Request, Response } from "express"
 import * as userService from "@/module/users/user.service"
 import { sendResponse } from "@/utils/sendResponse"
 
-
-
-
 export const getAllUsers = async (req: Request, res: Response) => {
     const result = await userService.getAllUsers()
     sendResponse(res, {
@@ -85,7 +82,6 @@ export const updateUser = async (req: Request, res: Response) => {
             message: result.error
         })
     }
-
     return sendResponse(res, {
         statusCode: 200,
         success: true,
@@ -96,7 +92,6 @@ export const updateUser = async (req: Request, res: Response) => {
 
 export const removeUser = async (req: Request, res: Response) => {
     const id = Number(req.params.id)
-
     if (!Number.isInteger(id) || id <= 0) {
         return sendResponse(res, {
             statusCode: 400,
@@ -104,9 +99,7 @@ export const removeUser = async (req: Request, res: Response) => {
             message: "Invalid User ID"
         })
     }
-
     const user = await userService.removeUser(id)
-
     if (!user) {
         return sendResponse(res, {
             statusCode: 404,

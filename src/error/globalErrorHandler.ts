@@ -23,9 +23,7 @@ export const globalErrorHandler = (
         return
     }
     console.error(err instanceof Error ? err.stack : err);
-
     const statusCode = getStatusCode(err)
-
     const message = err instanceof Error && err.message ? err.message : "Internal Server Error"
 
     res.status(statusCode).json({

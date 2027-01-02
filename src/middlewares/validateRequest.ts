@@ -13,7 +13,6 @@ export const validateRequest = (schema: z.ZodType) => {
             })
             return
         }
-
         req.body = result.data
         next()
 

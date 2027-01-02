@@ -6,8 +6,6 @@ import userRouter from "./module/users/user.route"
 import { globalErrorHandler } from "./error/globalErrorHandler"
 
 
-
-
 export const app = express()
 
 const corsOption = {

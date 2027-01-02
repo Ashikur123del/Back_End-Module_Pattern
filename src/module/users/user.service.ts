@@ -19,10 +19,7 @@ export const createUsers = async (payload: createUserInputType) => {
 }
 
 // Update User
-export const updateUser = async (
-    id: number,
-    payload: updateUserInputType
-) => {
+export const updateUser = async (id: number, payload: updateUserInputType) => {
     const existing = await usersRepositories.findById(id)
 
     if (!existing) {
